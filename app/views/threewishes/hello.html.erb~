@@ -80,7 +80,28 @@
   <%=f.hidden_field :mycard, id: "mycardsvalue", value: params[:mycard] %>
   <p>je suis (la)le génie, je suis là pour exhaucer tes voeux</p>
   <p>attention, ce sont bien tes trois voeux, il n'y aura pas de retour en arrière possible</p>
-  <%=f.submit "ce sont bien mes trois voeux", name: "threewishesconfirmed"%>
+  <h2>Garantie </h2>
+  <p>tu auras accès à ma garantie que je suis génie certifié(e) si tu continues aux étapes suivantes.</p>
+  <p>selon mes prévisions, la réalisation de tes voeux estpossible si tu pouvais m'aider un peu plus, par exemple tu peux me préciser l'ordre que tu as choisi pour réaliser les voeux. </p>
+  
+  <%voeuxliste=JSON.parse(params[:mycard]).to_a.select{|g| g != "0" }.map {|g|[eval(g["mytype"].titleize+".find(#{g["value"]})"), g["mytype"]]}.map{|h, x|[h.try(:title), h.id.to_s+"-"+x]} %>
+  <%=voeuxliste.to_s%>
+  <p>d'abord tu veux : 
+  <%=select_tag :hey1, options_for_select(voeuxliste)%>
+  </p>
+  <p>ensuite tu veux
+  <%=select_tag :hey2, options_for_select(voeuxliste)%>
+  </p>
+  <p>en dernier avant que je m'évapore dans les airs tu voudras :
+  <%=select_tag :hey3, options_for_select(voeuxliste)%>
+
+  </p>
+  <p>
+  <button type="button" onclick="continuer();return false;">continuer</button>
+  </p>
+  <div id="myformdetails">
+    </div>
+  <%=f.submit "ce sont bien mes trois voeux", name: "threewishesconfirmed", disabled: "disabled"%>
 <%end%>
 <%elsif params[:imfeelinglucky].to_s.length > 0%>
   <h2>Step 1 : j'ai de la chance</h2>
@@ -192,10 +213,26 @@ setTimeout(() => {
   <h2>Step 2 : j'ai de la chance </h2>
   <p> le temps des "bye bye"</p>
   <p>
-  Dans un souci de confiance, sansquoi je peux pas exhaucer tes voeux, j'ai besoin de connaitre les gens à qui tu va dire bye,bye, pour m'asurer que quand j'ehxuace tes voeux, ta vie soit accomplie comme tu l'as souhaite. dis moi Trois personnes à qui tu diras "bye bye", pour être sûre que le petit train train de ta nouvelle vie soit parfaitement assuré sans encombre, et tu pourras quitter définitement, le quartier, l'association, le groupe, peu importe tes relations que tu avais , celles qui compte c'est celles du voeu que tu as fait, ou le job, voyage, selon tes voeux.
+  Dans un souci de confiance, sansquoi je peux pas exhaucer tes voeux, j'ai besoin de connaitre les gens à qui tu va dire bye,bye, sans regarder derrière toi, pour m'asurer que quand j'ehxuace tes voeux, ta vie soit accomplie comme tu l'as souhaite. dis moi Trois personnes à qui tu diras "bye bye", pour être sûre que le petit train train de ta nouvelle vie soit parfaitement assuré sans encombre, et tu pourras quitter définitement, le quartier, l'association, le groupe, peu importe tes relations que tu avais , celles qui compte c'est celles du voeu que tu as fait, ou le job, voyage, selon tes voeux.
 
 
   </p>
   <textarea placeholder="bye bye ">
   </textarea>
+<%end%>
+<%=content_for :js do%>
+<script>
+  function continuer(){
+    if (hey1.value !== hey2.value && hey2.value !== hey3.value && hey3.value !== hey1.value){
+      $.ajax({data: {hey1: hey1.value, hey2: hey2.value, hey3: hey3.value}, url: "/customer_wishes/new", success: function(data){
+        myformdetails.innerHTML=data;
+window.scrollTo({top: document.body.scrollHeight});
+        
+      }});
+    }else{
+      alert("précise l'ordre de tes voeux stp");
+    }
+    return false;
+  }
+</script>
 <%end%>

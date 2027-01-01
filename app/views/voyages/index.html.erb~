@@ -9,10 +9,10 @@
       <div class="field">
         <%=f.label "voeux", "Choisis trois choses que tu voudrais en priorité"%>
 
-        <%["Logement", "Voyage", "Job", "Relationship"].each_with_index do |g,myid|%>
+        <%["Person", "Logement", "Voyage", "Job", "Relationship"].each_with_index do |g,myid|%>
         <div class="myfield">
         <%=f.check_box :voeux, {checked: params[:voeux].to_a.include?(g), multiple: true, id:"voeu#{myid}"}, g, "0"%>
-        <%=f.label "voeux", g, for: "voeu#{myid}"%>
+        <%=f.label "voeux", ({"Person" => "rencontrer quelqu'un en particulier pour lui parler ou passer du temps avec elle/lui"}[g] or g), for: "voeu#{myid}"%>
       </div>
       <%end%>
       </div>
@@ -30,13 +30,13 @@
   <%@wishes=[]%>
   <%@voeux.to_a.select{|g| g != "0" }.each do |g|%>
   <%x= eval(g+".all.sample")%>
-  <%=render x%>
+  <%=render x.to_a%>
   <%@wishes.append(x)%>
 
 <%end%>
 <%=form_with url: threewishes_hello_path, method: :get, html: {id: "validationForm"} do |f|%>
 
-  <%=f.hidden_field :step, value: 0 %>
+  <%=f.hidden_field :step, value: 1 %>
   <%=f.hidden_field :mycard, id: "mycardsvalue", value: JSON.dump(@cardsvalue).to_s %>
   <%=f.submit "ce sont mes trois voeux", name: "threewishes"%>
   <%=f.submit "j'ai de la chance", name: "imfeelinglucky"%>

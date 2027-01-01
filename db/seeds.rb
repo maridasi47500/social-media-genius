@@ -4,6 +4,6 @@
 #
 # Example:
 #
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+["Etats-Unis", "France", "Italie", "Allemagne", "Angleterre", "Inde"].each do |genre_name|
+   Country.find_or_create_by!(name: genre_name)
+end

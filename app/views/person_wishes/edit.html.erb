@@ -1,0 +1,12 @@
+<% content_for :title, "Editing person wish" %>
+
+<h1>Editing person wish</h1>
+
+<%= render "form", person_wish: @person_wish %>
+
+<br>
+
+<div>
+  <%= link_to "Show this person wish", @person_wish %> |
+  <%= link_to "Back to person wishes", person_wishes_path %>
+</div>

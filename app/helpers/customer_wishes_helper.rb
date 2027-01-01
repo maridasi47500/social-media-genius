@@ -1,0 +1,2 @@
+module CustomerWishesHelper
+end

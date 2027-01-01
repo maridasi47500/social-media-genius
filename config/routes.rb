@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  resources :person_wishes
+  resources :customer_wishes
+  resources :countries
+  resources :cities
+  resources :people
   get "threewishes/hello"
   resources :relationships
   resources :jobs

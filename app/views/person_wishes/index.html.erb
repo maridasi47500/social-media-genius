@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Person wishes" %>
+
+<h1>Person wishes</h1>
+
+<div id="person_wishes">
+  <% @person_wishes.each do |person_wish| %>
+    <%= render person_wish %>
+    <p>
+      <%= link_to "Show this person wish", person_wish %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New person wish", new_person_wish_path %>

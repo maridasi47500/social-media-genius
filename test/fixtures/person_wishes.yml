@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer_wish: one
+  person: one
+  wish_type: MyString
+  time_spent: MyString
+  city: one
+  begin_date: MyString
+  end_date: MyString
+  description: MyString
+
+two:
+  customer_wish: two
+  person: two
+  wish_type: MyString
+  time_spent: MyString
+  city: two
+  begin_date: MyString
+  end_date: MyString
+  description: MyString

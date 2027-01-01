@@ -1,0 +1,64 @@
+<%= form_with(model: person_wish) do |form| %>
+  <% if person_wish.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(person_wish.errors.count, "error") %> prohibited this person_wish from being saved:</h2>
+
+      <ul>
+        <% person_wish.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.hidden_field :customer_wish_id %>
+  </div>
+
+  <h2><%=person_wish.person.name%></h2>
+  <div>
+    <%= form.label :person_id, style: "display: block" %>
+    <%= form.text_field :person_id %>
+  </div>
+
+  <h2>tu veux rencontrer <%=person_wish.person.name%> ? </h2>
+  <div>
+    <%= form.label :wish_type, style: "display: block" %>
+    précise ici si tu veux seulement rencontrer <%=person_wish.person.name%>, en un mot qui précise l'action (rencontrer, rencontrer et parler à, etc)
+    <%= form.text_field :wish_type %>
+  </div>
+
+  <div>
+    <%= form.label :time_spent, style: "display: block" %>
+    les durées supérieures à 2 semaine et inférieure à 1 an ne sont pas disponibles . pour des durées supérieures à 1 an , sélectionne alors une "relation" comme type de voeu (amitié, relation amoureuse, relation professionnelle, etc).
+    
+    <%= form.text_field :time_spent %>
+  </div>
+
+  <div>
+    <%= form.label :city_id, style: "display: block" %>
+    <%= form.text_field :city_id %>
+  </div>
+
+  <div>
+    <%= form.label :begin_date, style: "display: block" %>
+    séléectionne la date de début de disponibilité
+    <%= form.text_field :begin_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date, style: "display: block" %>
+    séléectionne ta date de fin de disponibilité si possible correspondant à la durée que tu as choisi par rapport à la personne que tu veux rencontrer
+    <%= form.text_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    qu'est-ce que tu coomptes faire avec qui tu veux rencontrer, comment tu veux passer le temps, donne plus de détails ici
+    <%= form.text_field :description %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

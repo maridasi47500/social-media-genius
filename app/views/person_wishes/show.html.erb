@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @person_wish %>
+
+<div>
+  <%= link_to "Edit this person wish", edit_person_wish_path(@person_wish) %> |
+  <%= link_to "Back to person wishes", person_wishes_path %>
+
+  <%= button_to "Destroy this person wish", @person_wish, method: :delete %>
+</div>
